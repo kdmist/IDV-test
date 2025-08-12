@@ -1,0 +1,31 @@
+---
+import Layout from "../layouts/MainLayout.astro"
+import './src/styles/global.css'
+import Navbar from '../components/Navbar.astro';
+import HeroVideo from '../components/Hero.astro';
+import Buttons from '../components/Buttons.astro';
+import ServicePreview from "../components/ServicePreview.astro";
+import MapSection from "../components/MapSection.astro";
+---
+
+<Layout>
+  <!-- <Navbar /> -->
+  
+  <HeroVideo>
+    <Buttons />
+  </HeroVideo>
+
+  <!-- Map Section inserted here -->
+  <MapSection
+    title="Find Us"
+    location="Academy Road, Karen, Nairobi"
+    coordinates={{ lat: -1.3676, lng: 36.7129 }}
+    hours={{
+      weekdays: "Monday-Saturday: 9:00AM - 4:00PM",
+      weekend: "Sunday: Closed"
+    }}
+    height="30vh"  
+  />
+
+  <ServicePreview />
+</Layout>

@@ -1,0 +1,16 @@
+---
+import BookServiceForm from '../components/Booking.svelte';
+import Layout from '../layouts/MainLayout.astro'; // Assuming you have a layout
+---
+
+<Layout title="Book Your Car Service">
+  <main>
+    <BookServiceForm client:load />
+  </main>
+</Layout>
+
+<style is:global>
+  body {
+    background-color: #f3f4f6;
+  }
+</style>

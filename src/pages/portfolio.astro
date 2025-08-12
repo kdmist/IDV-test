@@ -1,0 +1,461 @@
+---
+// src/pages/portfolio.astro
+import Layout from '../layouts/MainLayout.astro';
+import PortfolioCarCard from '../components/Portfolio.astro';
+
+const completedProjects = [
+  {
+    id: 'mercedes-c-class-001',
+    imageUrl: '/public/af1.jpeg',
+    altText: 'Glossy black Mercedes-Benz C-Class after ceramic coating',
+    carMakeModel: 'Mercedes-Benz C-Class',
+    serviceDone: '3-Year Ceramic Coating & Paint Correction',
+    clientLocation: 'Karen, Nairobi',
+    duration: '8 hours',
+    price: 'KSH 45,000',
+    notes: 'Removed extensive swirl marks and protected the paint for long-lasting shine and easy maintenance.',
+    gallery: {
+      before: ['/public/mercedes-before-1.jpeg', '/public/mercedes-before-2.jpeg'],
+      progress: ['/public/mercedes-progress-1.jpeg', '/public/mercedes-progress-2.jpeg', '/public/mercedes-progress-3.jpeg'],
+      after: ['/public/af1.jpeg', '/public/mercedes-after-2.jpeg'],
+      video: '/public/mercedes-process.mp4'
+    }
+  },
+  {
+    id: 'toyota-prado-002',
+    imageUrl: '/public/af2.jpeg',
+    altText: 'Clean and restored interior of a Toyota Prado',
+    carMakeModel: 'Toyota Land Cruiser Prado',
+    serviceDone: 'Deep Interior Restoration',
+    clientLocation: 'Kilimani, Nairobi',
+    duration: '6 hours',
+    price: 'KSH 25,000',
+    notes: 'Focused on removing stains from fabric seats and rejuvenating leather trim. Odor elimination applied.',
+    gallery: {
+      before: ['/public/prado-before-1.jpeg', '/public/prado-before-2.jpeg'],
+      progress: ['/public/prado-progress-1.jpeg', '/public/prado-progress-2.jpeg'],
+      after: ['/public/af2.jpeg', '/public/prado-after-2.jpeg'],
+      video: '/public/prado-process.mp4'
+    }
+  },
+  {
+    id: 'bmw-x5-003',
+    imageUrl: '/public/af3.jpeg',
+    altText: 'Spotless engine bay of a BMW X5',
+    carMakeModel: 'BMW X5',
+    serviceDone: 'Engine Bay Detailing',
+    clientLocation: 'Lavington, Nairobi',
+    duration: '4 hours',
+    price: 'KSH 18,000',
+    notes: 'Carefully degreased and dressed all plastic and rubber components, ensuring no electrical issues.',
+    gallery: {
+      before: ['/public/bmw-before-1.jpeg', '/public/bmw-before-2.jpeg'],
+      progress: ['/public/bmw-progress-1.jpeg', '/public/bmw-progress-2.jpeg'],
+      after: ['/public/af3.jpeg', '/public/bmw-after-2.jpeg'],
+      video: '/public/bmw-process.mp4'
+    }
+  },
+  {
+    id: 'vw-polo-004',
+    imageUrl: '/public/af4.jpeg',
+    altText: 'Shiny blue VW Polo after a full exterior detail',
+    carMakeModel: 'Volkswagen Polo',
+    serviceDone: 'Full Exterior Detail & Wax',
+    clientLocation: 'Westlands, Nairobi',
+    duration: '5 hours',
+    price: 'KSH 15,000',
+    notes: 'Enhanced the metallic blue paint with a premium carnauba wax for deep gloss.',
+    gallery: {
+      before: ['/public/polo-before-1.jpeg', '/public/polo-before-2.jpeg'],
+      progress: ['/public/polo-progress-1.jpeg', '/public/polo-progress-2.jpeg'],
+      after: ['/public/af4.jpeg', '/public/polo-after-2.jpeg'],
+      video: '/public/polo-process.mp4'
+    }
+  },
+];
+---
+
+<Layout>
+  <main class="mt-40 px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16">
+    <!-- Hero Section -->
+    <section class="relative py-16 mb-16 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-900 rounded-3xl overflow-hidden">
+      <div class="absolute inset-0 bg-black/20"></div>
+      <div class="relative z-10 text-center text-white px-6">
+        <h1 class="text-5xl md:text-6xl lg:text-7xl font-black mb-6 bg-gradient-to-r from-white via-blue-100 to-indigo-200 bg-clip-text text-transparent">
+          Detailing Masterpieces
+        </h1>
+        <p class="text-xl md:text-2xl text-blue-100 max-w-4xl mx-auto leading-relaxed">
+          Witness extraordinary transformations where precision meets artistry. Every vehicle tells a story of excellence.
+        </p>
+        <div class="mt-8 flex justify-center gap-8 text-sm text-blue-200">
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+            <span>100+ Happy Clients</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></div>
+            <span>5-Star Reviews</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
+            <span>Premium Service</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Grid -->
+    <section class="mb-20">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Featured Work</h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">Click on any project to explore the complete transformation journey</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+        {completedProjects.map((project) => (
+          <PortfolioCarCard
+            {...project}
+            class="cursor-pointer"
+            data-project-id={project.id}
+          />
+        ))}
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="relative py-20 bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-800 rounded-3xl overflow-hidden mb-16">
+      <div class="absolute inset-0 bg-black/10"></div>
+      <div class="relative z-10 text-center text-white px-6">
+        <h2 class="text-4xl md:text-5xl font-bold mb-6">
+          Ready for Your Car's Transformation?
+        </h2>
+        <p class="text-xl text-indigo-100 mb-10 max-w-2xl mx-auto">
+          Join hundreds of satisfied clients who trust us with their prized vehicles
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/book" class="inline-flex items-center justify-center gap-3 px-8 py-4 text-white text-lg font-semibold rounded-full shadow-lg bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-all duration-300 transform hover:scale-105 border border-white/30">
+            Get Free Quote
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10.293 15.707a1 1 0 010-1.414L14.586 10l-4.293-4.293a1 1 0 111.414-1.414l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+            </svg>
+          </a>
+          <a href="/contact" class="inline-flex items-center justify-center gap-3 px-8 py-4 text-indigo-600 text-lg font-semibold rounded-full shadow-lg bg-white hover:bg-gray-50 transition-all duration-300 transform hover:scale-105">
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Gallery Modal -->
+  <div id="galleryModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-sm">
+    <div class="flex items-center justify-center min-h-screen p-4">
+      <div class="relative w-full max-w-6xl bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+        <!-- Modal Header -->
+        <div class="flex-shrink-0 bg-white border-b border-gray-200 px-6 py-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 id="modalTitle" class="text-2xl font-bold text-gray-900"></h3>
+              <p id="modalService" class="text-indigo-600 font-medium"></p>
+            </div>
+            <button id="closeModal" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrollable Modal Content -->
+        <div class="flex-1 overflow-y-auto">
+          <div class="p-6">
+            <!-- Project Details -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+              <div class="bg-gray-50 rounded-lg p-4">
+                <span class="font-medium text-gray-600">Location</span>
+                <p id="modalLocation" class="text-gray-900 font-semibold"></p>
+              </div>
+              <div class="bg-gray-50 rounded-lg p-4">
+                <span class="font-medium text-gray-600">Duration</span>
+                <p id="modalDuration" class="text-gray-900 font-semibold"></p>
+              </div>
+              <div class="bg-gray-50 rounded-lg p-4">
+                <span class="font-medium text-gray-600">Investment</span>
+                <p id="modalPrice" class="text-gray-900 font-semibold"></p>
+              </div>
+            </div>
+
+            <!-- Scrollable Gallery Content -->
+            <div id="galleryContent" class="space-y-12"></div>
+
+            <!-- Project Notes -->
+            <div class="bg-indigo-50 rounded-lg p-6 mt-12">
+              <h4 class="text-lg font-semibold text-gray-900 mb-3">Project Details</h4>
+              <p id="modalNotes" class="text-gray-700 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  // Store project data for modal
+  const completedProjects = [
+    {
+      id: 'mercedes-c-class-001',
+      imageUrl: '/public/af1.jpeg',
+      altText: 'Glossy black Mercedes-Benz C-Class after ceramic coating',
+      carMakeModel: 'Mercedes-Benz C-Class',
+      serviceDone: '3-Year Ceramic Coating & Paint Correction',
+      notes: 'Removed extensive swirl marks and protected the paint for long-lasting shine and easy maintenance.',
+      clientLocation: 'Karen, Nairobi',
+      duration: '8 hours',
+      price: 'KSH 45,000',
+      gallery: {
+        before: ['/public/mercedes-before-1.jpeg', '/public/mercedes-before-2.jpeg'],
+        progress: ['/public/mercedes-progress-1.jpeg', '/public/mercedes-progress-2.jpeg', '/public/mercedes-progress-3.jpeg'],
+        after: ['/public/af1.jpeg', '/public/mercedes-after-2.jpeg'],
+        video: '/public/mercedes-process.mp4'
+      }
+    },
+    {
+      id: 'toyota-prado-002',
+      imageUrl: '/public/af2.jpeg',
+      altText: 'Clean and restored interior of a Toyota Prado',
+      carMakeModel: 'Toyota Land Cruiser Prado',
+      serviceDone: 'Deep Interior Restoration',
+      notes: 'Focused on removing stains from fabric seats and rejuvenating leather trim. Odor elimination applied.',
+      clientLocation: 'Kilimani, Nairobi',
+      duration: '6 hours',
+      price: 'KSH 25,000',
+      gallery: {
+        before: ['/public/prado-before-1.jpeg', '/public/prado-before-2.jpeg'],
+        progress: ['/public/prado-progress-1.jpeg', '/public/prado-progress-2.jpeg'],
+        after: ['/public/af2.jpeg', '/public/prado-after-2.jpeg'],
+        video: '/public/prado-process.mp4'
+      }
+    },
+    {
+      id: 'bmw-x5-003',
+      imageUrl: '/public/af3.jpeg',
+      altText: 'Spotless engine bay of a BMW X5',
+      carMakeModel: 'BMW X5',
+      serviceDone: 'Engine Bay Detailing',
+      notes: 'Carefully degreased and dressed all plastic and rubber components, ensuring no electrical issues.',
+      clientLocation: 'Lavington, Nairobi',
+      duration: '4 hours',
+      price: 'KSH 18,000',
+      gallery: {
+        before: ['/public/bmw-before-1.jpeg', '/public/bmw-before-2.jpeg'],
+        progress: ['/public/bmw-progress-1.jpeg', '/public/bmw-progress-2.jpeg'],
+        after: ['/public/af3.jpeg', '/public/bmw-after-2.jpeg'],
+        video: '/public/bmw-process.mp4'
+      }
+    },
+    {
+      id: 'vw-polo-004',
+      imageUrl: '/public/af4.jpeg',
+      altText: 'Shiny blue VW Polo after a full exterior detail',
+      carMakeModel: 'Volkswagen Polo',
+      serviceDone: 'Full Exterior Detail & Wax',
+      notes: 'Enhanced the metallic blue paint with a premium carnauba wax for deep gloss.',
+      clientLocation: 'Westlands, Nairobi',
+      duration: '5 hours',
+      price: 'KSH 15,000',
+      gallery: {
+        before: ['/public/polo-before-1.jpeg', '/public/polo-before-2.jpeg'],
+        progress: ['/public/polo-progress-1.jpeg', '/public/polo-progress-2.jpeg'],
+        after: ['/public/af4.jpeg', '/public/polo-after-2.jpeg'],
+        video: '/public/polo-process.mp4'
+      }
+    },
+  ];
+
+  // Restructure the data for easy lookup by ID
+  const projectData = completedProjects.reduce((acc, project) => {
+    acc[project.id] = project;
+    return acc;
+  }, {});
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('galleryModal');
+    const closeModalBtn = document.getElementById('closeModal');
+    const galleryContent = document.getElementById('galleryContent');
+
+    // Add click listeners to portfolio cards
+    document.querySelectorAll('[data-project-id]').forEach(card => {
+      card.addEventListener('click', () => {
+        const projectId = card.dataset.projectId;
+        openModal(projectId);
+      });
+    });
+
+    // Modal close events
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+
+    function openModal(projectId) {
+      const project = projectData[projectId];
+      if (!project) return;
+
+      // Populate modal header
+      document.getElementById('modalTitle').textContent = project.carMakeModel;
+      document.getElementById('modalService').textContent = project.serviceDone;
+      document.getElementById('modalLocation').textContent = project.clientLocation;
+      document.getElementById('modalDuration').textContent = project.duration;
+      document.getElementById('modalPrice').textContent = project.price;
+      document.getElementById('modalNotes').textContent = project.notes;
+
+      // Render scrollable gallery content
+      galleryContent.innerHTML = renderScrollableGallery(project.gallery);
+
+      // Show modal
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    function renderScrollableGallery(gallery) {
+      const sections = [];
+
+      // Process Video Section (if exists)
+      if (gallery.video) {
+        sections.push(`
+          <div class="gallery-section">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M2 6a2 2 0 012-2h6l2 2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM5 8a1 1 0 000 2h8a1 1 0 100-2H5z"/>
+                </svg>
+              </div>
+              <h4 class="text-xl font-semibold text-gray-900">Process Video</h4>
+            </div>
+            <div class="aspect-video bg-black rounded-lg overflow-hidden mb-4">
+              <video class="w-full h-full object-cover" controls poster="${gallery.after?.[0] || ''}">
+                <source src="${gallery.video}" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <p class="text-sm text-gray-600 mb-8">Watch the complete transformation process from start to finish</p>
+          </div>
+        `);
+      }
+
+      // Before Photos Section
+      if (gallery.before && gallery.before.length > 0) {
+        sections.push(`
+          <div class="gallery-section">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <h4 class="text-xl font-semibold text-gray-900">Before Photos</h4>
+              <span class="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded-full">${gallery.before.length} photos</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              ${gallery.before.map(img => `
+                <div class="aspect-video bg-gray-100 rounded-lg overflow-hidden">
+                  <img src="${img}" alt="Before image" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300 cursor-pointer" onclick="openImageFullscreen('${img}')">
+                </div>
+              `).join('')}
+            </div>
+            <p class="text-sm text-gray-600 mb-8">Initial condition showing areas that need attention and restoration</p>
+          </div>
+        `);
+      }
+
+      // Progress Photos Section
+      if (gallery.progress && gallery.progress.length > 0) {
+        sections.push(`
+          <div class="gallery-section">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <h4 class="text-xl font-semibold text-gray-900">Work in Progress</h4>
+              <span class="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded-full">${gallery.progress.length} photos</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              ${gallery.progress.map(img => `
+                <div class="aspect-video bg-gray-100 rounded-lg overflow-hidden">
+                  <img src="${img}" alt="Progress image" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300 cursor-pointer" onclick="openImageFullscreen('${img}')">
+                </div>
+              `).join('')}
+            </div>
+            <p class="text-sm text-gray-600 mb-8">Step-by-step process showing our meticulous attention to detail</p>
+          </div>
+        `);
+      }
+
+      // After Photos Section
+      if (gallery.after && gallery.after.length > 0) {
+        sections.push(`
+          <div class="gallery-section">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <h4 class="text-xl font-semibold text-gray-900">Final Results</h4>
+              <span class="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded-full">${gallery.after.length} photos</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              ${gallery.after.map(img => `
+                <div class="aspect-video bg-gray-100 rounded-lg overflow-hidden">
+                  <img src="${img}" alt="After image" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300 cursor-pointer" onclick="openImageFullscreen('${img}')">
+                </div>
+              `).join('')}
+            </div>
+            <p class="text-sm text-gray-600 mb-8">The stunning final result showcasing our expert craftsmanship</p>
+          </div>
+        `);
+      }
+
+      return sections.join('');
+    }
+
+    // Fullscreen image viewer
+    window.openImageFullscreen = function(imageSrc) {
+      const fullscreenDiv = document.createElement('div');
+      fullscreenDiv.className = 'fixed inset-0 z-60 bg-black/95 flex items-center justify-center p-4';
+      fullscreenDiv.innerHTML = `
+        <div class="relative max-w-full max-h-full">
+          <img src="${imageSrc}" alt="Fullscreen image" class="max-w-full max-h-full object-contain">
+          <button class="absolute top-4 right-4 text-white hover:text-gray-300 bg-black/50 rounded-full p-2" onclick="this.parentElement.parentElement.remove()">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      `;
+      fullscreenDiv.addEventListener('click', e => { 
+        if (e.target === fullscreenDiv) fullscreenDiv.remove(); 
+      });
+      document.body.appendChild(fullscreenDiv);
+    };
+  });
+</script>
+
+<style>
+  .gallery-section {
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 2rem;
+  }
+  
+  .gallery-section:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+</style>
+</Layout>

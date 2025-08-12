@@ -1,0 +1,302 @@
+---
+// src/components/BuffingPolishing.astro
+export interface Props {
+  title?: string;
+}
+
+const { title = "Buffing & Polishing" } = Astro.props;
+---
+
+<div class="min-h-screen bg-gradient-to-br mt-40 from-slate-900 via-yellow-900 to-slate-800">
+  <!-- Back Navigation -->
+  <div class="pt-8 px-4">
+    <div class="max-w-7xl mx-auto">
+      <a href="/services" class="inline-flex items-center text-yellow-400 hover:text-yellow-300 transition-colors duration-300">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        Back to Services
+      </a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="py-16 px-4">
+    <div class="max-w-7xl mx-auto text-center">
+      <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight">
+        <span class="bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent">Buffing &</span>
+        <br>Polishing Service
+      </h1>
+      <p class="text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-8">
+        Professional paint correction and polishing to remove scratches and restore your vehicle's showroom finish
+      </p>
+    </div>
+  </section>
+
+  <!-- Service Video -->
+  <section class="py-12 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+        <div class="aspect-video bg-black">
+          <iframe
+            class="w-full h-full"
+            src="https://www.youtube.com/embed/Zl593-ARgOE"
+            title="Professional Car Paint Correction and Polishing"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Images Gallery -->
+  <section class="py-16 px-4">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-white text-center mb-12">Paint Correction Process</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Paint Assessment -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 hover:scale-105 transition-all duration-500">
+          <div class="aspect-square">
+            <img 
+              src="https://images.unsplash.com/photo-1623491999019-e4fb9be4e2ac?w=600&h=600&fit=crop&crop=center"
+              alt="Paint inspection and assessment"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-white font-bold text-lg">Paint Assessment</h3>
+              <p class="text-slate-200 text-sm">Identifying scratches and swirl marks</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Machine Polishing -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 hover:scale-105 transition-all duration-500">
+          <div class="aspect-square">
+            <img 
+              src="https://images.unsplash.com/photo-1595855071249-1c58c5bc60a1?w=600&h=600&fit=crop&crop=center"
+              alt="Machine polishing car paint"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-white font-bold text-lg">Machine Polishing</h3>
+              <p class="text-slate-200 text-sm">Professional dual-action polisher</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compound Application -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 hover:scale-105 transition-all duration-500">
+          <div class="aspect-square">
+            <img 
+              src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=600&h=600&fit=crop&crop=center"
+              alt="Applying polishing compound"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-white font-bold text-lg">Compound Application</h3>
+              <p class="text-slate-200 text-sm">Heavy cut correction compound</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paint Polishing -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 hover:scale-105 transition-all duration-500">
+          <div class="aspect-square">
+            <img 
+              src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=600&fit=crop&crop=center"
+              alt="Fine polishing stage"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-white font-bold text-lg">Fine Polishing</h3>
+              <p class="text-slate-200 text-sm">Multi-stage polishing process</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hand Polishing -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 hover:scale-105 transition-all duration-500">
+          <div class="aspect-square">
+            <img 
+              src="https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=600&h=600&fit=crop&crop=center"
+              alt="Hand polishing detailed areas"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-white font-bold text-lg">Hand Polishing</h3>
+              <p class="text-slate-200 text-sm">Precision detail work</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final Result -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 hover:scale-105 transition-all duration-500">
+          <div class="aspect-square">
+            <img 
+              src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=600&fit=crop&crop=center"
+              alt="Mirror-like paint finish after polishing"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-white font-bold text-lg">Mirror Finish</h3>
+              <p class="text-slate-200 text-sm">Showroom-quality results</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Details -->
+  <section class="py-16 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 md:p-12 border border-white/20">
+        <h2 class="text-3xl font-bold text-white mb-8 text-center">What's Included</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="space-y-4">
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Paint Inspection</h3>
+                <p class="text-slate-300 text-sm">Thorough assessment of paint condition</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Scratch Removal</h3>
+                <p class="text-slate-300 text-sm">Light to moderate scratch elimination</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Swirl Mark Correction</h3>
+                <p class="text-slate-300 text-sm">Removal of circular wash marks</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Multi-Stage Process</h3>
+                <p class="text-slate-300 text-sm">Compound, polish, and finishing stages</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Machine Polishing</h3>
+                <p class="text-slate-300 text-sm">Professional-grade equipment</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Hand Finishing</h3>
+                <p class="text-slate-300 text-sm">Precision detail work in tight areas</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Gloss Enhancement</h3>
+                <p class="text-slate-300 text-sm">Maximum shine and depth restoration</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Paint Protection</h3>
+                <p class="text-slate-300 text-sm">Optional sealant or wax application</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 text-center">
+          <div class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-yellow-600/20 to-orange-600/20 rounded-2xl border border-yellow-400/30">
+            <svg class="w-6 h-6 text-yellow-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span class="text-white font-semibold">Duration: 4-6 hours</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="py-16 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-4xl font-bold text-white mb-6">
+        Ready to Restore Your Paint?
+      </h2>
+      <p class="text-xl text-slate-300 mb-8">
+        Get professional paint correction and achieve a mirror-like finish with our buffing and polishing service.
+      </p>
+      <a href="/contact" class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-yellow-600 to-orange-600 text-white font-bold text-lg rounded-2xl hover:from-yellow-700 hover:to-orange-700 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+        Book Now
+        <svg class="w-6 h-6 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
+</div>

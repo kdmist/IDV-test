@@ -1,0 +1,267 @@
+---
+// src/components/RimCleaning.astro
+import '../../styles/global.css'
+export interface Props {
+  title?: string;
+}
+
+const { title = "Rim Cleaning" } = Astro.props;
+---
+
+<div class="min-h-screen bg-gradient-to-br mt-36 from-slate-900 via-orange-900 to-slate-800">
+  <!-- Back Navigation -->
+  <div class="pt-8 px-4 mt-30">
+    <div class="max-w-7xl mx-auto">
+      <a href="/services" class="inline-flex items-center text-orange-400 hover:text-orange-300 transition-colors duration-300">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        Back to Services
+      </a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="py-16 px-4">
+    <div class="max-w-7xl mx-auto text-center">
+      <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight">
+        <span class="bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent">Professional</span>
+        <br>Rim Cleaning
+      </h1>
+      <p class="text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-8">
+        Specialized wheel and rim cleaning service that removes brake dust, grime, and restores original shine
+      </p>
+    </div>
+  </section>
+
+  <!-- Service Video -->
+  <section class="py-12 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+        <div class="aspect-video bg-black">
+          <iframe
+            class="w-full h-full"
+            src="https://www.youtube.com/embed/1TaOJqCqIoE"
+            title="Professional Wheel and Rim Cleaning"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Images Gallery -->
+  <section class="py-16 px-4">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-white text-center mb-12">Rim Cleaning Process</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Before Cleaning -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 hover:scale-105 transition-all duration-500">
+          <div class="aspect-square">
+            <img 
+              src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=600&fit=crop&crop=center"
+              alt="Dirty rim before cleaning"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-white font-bold text-lg">Product Application</h3>
+              <p class="text-slate-200 text-sm">Specialized rim cleaning solution</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Scrubbing -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 hover:scale-105 transition-all duration-500">
+          <div class="aspect-square">
+            <img 
+              src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=600&h=600&fit=crop&crop=center"
+              alt="Detailed rim scrubbing with brush"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-white font-bold text-lg">Detailed Scrubbing</h3>
+              <p class="text-slate-200 text-sm">Thorough cleaning with brushes</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Brake Caliper Cleaning -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 hover:scale-105 transition-all duration-500">
+          <div class="aspect-square">
+            <img 
+              src="https://images.unsplash.com/photo-1590736969955-71cc94901144?w=600&h=600&fit=crop&crop=center"
+              alt="Brake caliper and rotor cleaning"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-white font-bold text-lg">Brake Components</h3>
+              <p class="text-slate-200 text-sm">Caliper and rotor cleaning</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tire Treatment -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 hover:scale-105 transition-all duration-500">
+          <div class="aspect-square">
+            <img 
+              src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600&h=600&fit=crop&crop=center"
+              alt="Tire cleaning and conditioning"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-white font-bold text-lg">Tire Treatment</h3>
+              <p class="text-slate-200 text-sm">Cleaning and shine application</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final Result -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 hover:scale-105 transition-all duration-500">
+          <div class="aspect-square">
+            <img 
+              src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&h=600&fit=crop&crop=center"
+              alt="Clean, shiny rims after service"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-white font-bold text-lg">Restored Shine</h3>
+              <p class="text-slate-200 text-sm">Like-new appearance</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Details -->
+  <section class="py-16 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 md:p-12 border border-white/20">
+        <h2 class="text-3xl font-bold text-white mb-8 text-center">What's Included</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="space-y-4">
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Brake Dust Removal</h3>
+                <p class="text-slate-300 text-sm">Complete elimination of brake dust buildup</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Specialized Cleaning</h3>
+                <p class="text-slate-300 text-sm">pH-balanced cleaners for all rim types</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Detail Brushing</h3>
+                <p class="text-slate-300 text-sm">Precision cleaning of spokes and crevices</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Tire Sidewall Care</h3>
+                <p class="text-slate-300 text-sm">Cleaning and conditioning treatment</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Brake Caliper Clean</h3>
+                <p class="text-slate-300 text-sm">Safe cleaning of visible brake components</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Protective Coating</h3>
+                <p class="text-slate-300 text-sm">Sealant application for lasting protection</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Tire Shine Application</h3>
+                <p class="text-slate-300 text-sm">Professional-grade tire shine finish</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">All Wheel Types</h3>
+                <p class="text-slate-300 text-sm">Alloy, steel, chrome, and custom rims</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 text-center">
+          <div class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-orange-600/20 to-red-600/20 rounded-2xl border border-orange-400/30">
+            <svg class="w-6 h-6 text-orange-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span class="text-white font-semibold">Duration: 1-2 hours</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

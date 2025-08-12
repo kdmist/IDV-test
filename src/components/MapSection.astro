@@ -1,0 +1,166 @@
+---
+export interface Props {
+  title?: string;
+  location?: string;
+  coordinates?: {
+    lat: number;
+    lng: number;
+  };
+  hours?: {
+    weekdays: string;
+    weekend: string;
+  };
+  height?: string;
+}
+
+const {
+  title = "Visit Our Location",
+  location = "Academy Road, Karen, Nairobi",
+  coordinates = { lat: -1.3676, lng: 36.7129 },
+  hours = {
+    weekdays: "Monday-Saturday: 9:00AM - 4:00PM",
+    weekend: "Sunday: Closed"
+  },
+  height = "80vh"
+} = Astro.props;
+
+const bbox = {
+  west: coordinates.lng - 0.015,
+  south: coordinates.lat - 0.008,
+  east: coordinates.lng + 0.015,
+  north: coordinates.lat + 0.008
+};
+---
+
+<section class="map-section" style={`height: ${height}`}>
+  <div class="map-overlay">
+    <h3>{title}</h3>
+    <div class="location-info">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+      </svg>
+      <span>{location}</span>
+    </div>
+    <div class="hours-info">
+      <h4>Opening Hours</h4>
+      <p>{hours.weekdays}</p>
+      <p>{hours.weekend}</p>
+    </div>
+  </div>
+
+  <iframe
+    width="100%"
+    height="100%"
+    frameborder="0"
+    scrolling="no"
+    marginheight="0"
+    marginwidth="0"
+    src={`https://www.openstreetmap.org/export/embed.html?bbox=${bbox.west}%2C${bbox.south}%2C${bbox.east}%2C${bbox.north}&layer=mapnik&marker=${coordinates.lat}%2C${coordinates.lng}`}
+    style="border: none; filter: grayscale(0.2); border-radius: 12px;"
+  ></iframe>
+</section>
+
+<style>
+  .map-section {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    margin: 2rem 0;
+    border-radius: 12px;
+  }
+
+  .map-section iframe:hover {
+    filter: grayscale(0);
+  }
+
+  .map-overlay {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    max-width: 300px;
+    z-index: 10;
+  }
+
+  .map-overlay h3 {
+    color: #333;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .location-info {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    color: #666;
+    gap: 0.5rem;
+  }
+
+  .location-info svg {
+    color: #667eea;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .hours-info {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  .hours-info h4 {
+    color: #333;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .hours-info p {
+    margin: 0.2rem 0;
+    font-size: 0.85rem;
+    color: #666;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .map-section {
+      height: 60vh !important;
+      margin: 1.5rem 0;
+    }
+
+    .map-overlay {
+      top: 1rem;
+      left: 1rem;
+      right: 1rem;
+      max-width: none;
+      padding: 1.2rem;
+    }
+
+    .map-overlay h3 {
+      font-size: 1.2rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .map-section {
+      height: 50vh !important;
+    }
+
+    .map-overlay {
+      padding: 1rem;
+    }
+
+    .location-info {
+      font-size: 0.9rem;
+    }
+
+    .hours-info {
+      padding: 0.8rem;
+    }
+  }
+</style>

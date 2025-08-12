@@ -1,0 +1,493 @@
+---
+import '../styles/global.css'
+
+---
+
+<nav class="absolute top-0 left-0 w-full z-20 px-4 py-2 text-white bg-transparent">
+  <div class="flex justify-between items-center max-w-7xl mx-auto">
+    <div class="flex items-center space-x-2">
+      <img src="/logo.png" alt="Logo" class="h-24 hidden md:block" />
+    </div>
+
+    <div class="hidden md:flex items-center space-x-4">
+      <div class="flex space-x-6 font-medium text-black bg-white px-6 py-3 rounded-md shadow-lg">
+        <a href="/" class="hover:text-yellow-500 transition-colors duration-200">Home</a>
+        <a href="/services" class="hover:text-yellow-500 transition-colors duration-200">Services</a>
+        <a href="/portfolio" class="hover:text-yellow-500 transition-colors duration-200">Portfolio</a>
+        <a href="/contact" class="hover:text-yellow-500 transition-colors duration-200">Contact us</a>
+      </div>
+
+      <div class="relative">
+        <input
+          id="searchInputDesktop"
+          type="text"
+          placeholder="Search your car model, service type..."
+          class="w-80 rounded-md pl-10 pr-4 py-3 bg-gray-900 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:bg-gray-800 transition-all duration-200 shadow-lg"
+        />
+        <svg class="absolute left-3 top-3.5 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="hidden md:flex items-center space-x-4">
+      <button id="locationButtonDesktop" aria-label="Get directions" class="bg-gray-800 hover:bg-gray-700 p-3 rounded-md transition-colors duration-200 shadow-lg">
+        <i class="fas fa-map-marker-alt fa-lg text-white"></i>
+      </button>
+    </div>
+
+    <div class="md:hidden flex items-center justify-between w-full">
+      <div class="relative flex-grow mr-4">
+        <input
+          id="searchInputMobile"
+          type="text"
+          placeholder="Search..."
+          class="w-full pl-10 pr-4 py-2 rounded-md bg-gray-100 text-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+        />
+        <svg class="absolute left-3 top-2.5 w-5 h-5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+        </svg>
+      </div>
+      <div class="flex items-center space-x-4">
+        <button id="locationButtonMobile" aria-label="Get directions" class="bg-gray-800 p-2 rounded">
+          <i class="fas fa-map-marker-alt fa-lg text-white"></i>
+        </button>
+        <button id="hamburger-button" aria-label="Open mobile menu" class="p-2">
+          <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="fixed top-0 left-0 h-full w-full bg-white text-black p-6 z-50 mobile-menu-hidden md:hidden">
+    <div class="flex justify-between items-center mb-4">
+      <img src="/logo.png" alt="Logo" class="h-8" />
+      <button id="close-mobile-menu" aria-label="Close mobile menu" class="text-black text-2xl">×</button>
+    </div>
+    <nav class="flex flex-col space-y-6 text-xl font-medium">
+      <a href="/" class="hover:text-yellow-500">Home</a>
+      <a href="/services" class="hover:text-yellow-500">Services</a>
+      <a href="/portfolio" class="hover:text-yellow-500">Portfolio</a>
+      <a href="/contact" class="hover:text-yellow-500">Contact us</a>
+    </nav>
+  </div>
+</nav>
+
+<div id="locationMessageBox" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-[100]">
+  <div class="bg-white p-6 rounded-lg shadow-xl max-w-sm w-full text-center">
+    <h3 class="text-xl font-bold mb-4 text-gray-800">Get Directions</h3>
+    <p id="locationText" class="text-gray-700 mb-6 break-words"></p>
+    <button id="closeLocationMessageBox" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-md focus:outline-none focus:shadow-outline">
+      OK
+    </button>
+  </div>
+</div>
+
+<footer class="bg-gray-900 text-white">
+  <div class="max-w-7xl mx-auto px-6 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <div class="space-y-4">
+        <div class="flex items-center space-x-2">
+          <img src="/logo.png" alt="Logo" class="h-10 w-auto" />
+          <h3 class="text-xl font-bold">IntoDetailing</h3>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Professional car detailing services bringing your vehicle back to showroom condition with premium care and attention to detail.
+        </p>
+
+        <div class="flex space-x-4 pt-4">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+            class="w-10 h-10 bg-blue-600 hover:bg-blue-700 rounded-full flex items-center justify-center transition-colors duration-200">
+            <i class="fab fa-facebook-f text-white"></i>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+            class="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 rounded-full flex items-center justify-center transition-all duration-200">
+            <i class="fab fa-instagram text-white"></i>
+          </a>
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
+            class="w-10 h-10 bg-blue-400 hover:bg-blue-500 rounded-full flex items-center justify-center transition-colors duration-200">
+            <i class="fab fa-twitter text-white"></i>
+          </a>
+          <!-- <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+            class="w-10 h-10 bg-blue-700 hover:bg-blue-800 rounded-full flex items-center justify-center transition-colors duration-200">
+            <i class="fab fa-linkedin-in text-white"></i>
+          </a> -->
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
+            class="w-10 h-10 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center transition-colors duration-200">
+            <i class="fab fa-youtube text-white"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="space-y-4">
+        <h3 class="text-lg font-semibold">Our Services</h3>
+        <ul class="space-y-2 text-sm">
+          <li class="text-gray-400">Full Car Detailing</li>
+          <li class="text-gray-400">Interior Cleaning</li>
+          <li class="text-gray-400">Exterior Washing</li>
+          <li class="text-gray-400">Paint Correction</li>
+          <li class="text-gray-400">Ceramic Coating</li>
+          <li class="text-gray-400">Engine Cleaning</li>
+        </ul>
+      </div>
+      <div class="space-y-4">
+        <h3 class="text-lg font-semibold">Contact & Location</h3>
+        <div class="space-y-3 text-sm">
+          <div class="flex items-start space-x-3">
+            <i class="fas fa-map-marker-alt text-yellow-400 mt-1"></i>
+            <div>
+              <p class="text-gray-400">123 Main Street</p>
+              <p class="text-gray-400">Nairobi, Kenya</p>
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-3">
+            <i class="fas fa-phone text-yellow-400"></i>
+            <a href="tel:+254123456789" class="text-gray-400 hover:text-white transition-colors duration-200">
+              +254 123 456 789
+            </a>
+          </div>
+
+          <div class="flex items-center space-x-3">
+            <i class="fas fa-envelope text-yellow-400"></i>
+            <a href="mailto:info@cardetailing.com" class="text-gray-400 hover:text-white transition-colors duration-200">
+              info@cardetailing.com
+            </a>
+          </div>
+          <button id="mapButton"
+                  class="w-full mt-4 bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-medium py-2 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2">
+            <i class="fas fa-map text-sm"></i>
+            <span>View on Map</span>
+          </button>
+
+         
+        </div>
+         
+      </div>
+      <div class="space-y-4 h-62 bg-gray-800 rounded-lg overflow-hidden border border-gray-700">
+            <div id="miniMap" class="w-full h-full">
+            </div>
+          </div>
+    </div>
+  </div>
+  <div class="border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-6 py-6">
+      <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+        <div class="text-sm text-gray-400">
+          <span>© <span id="currentYear"></span> IntoDetailing. All rights reserved.</span>
+        </div>
+
+        <div class="flex flex-wrap justify-center md:justify-end space-x-6 text-sm">
+          <a href="/privacy" class="text-gray-400 hover:text-white transition-colors duration-200">Privacy Policy</a>
+          <a href="/terms" class="text-gray-400 hover:text-white transition-colors duration-200">Terms of Service</a>
+          <a href="/sitemap" class="text-gray-400 hover:text-white transition-colors duration-200">Sitemap</a>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-4 border-t border-gray-800 text-center">
+        <p class="text-xs text-gray-500">
+          Professional car detailing services in Nairobi • Licensed & Insured • Eco-friendly products
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="locationModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+  <div class="bg-white p-6 rounded-lg shadow-xl max-w-md w-full mx-4">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-xl font-bold text-gray-800">Our Location</h3>
+      <button id="closeLocationModal" class="text-gray-400 hover:text-gray-600">
+        <i class="fas fa-times text-xl"></i>
+      </button>
+    </div>
+    <div class="space-y-4">
+      <div class="flex items-center space-x-3">
+        <i class="fas fa-map-marker-alt text-yellow-500"></i>
+        <div>
+          <p class="font-medium text-gray-800">Hippos Auto Spa</p>
+          <p class="text-gray-600">Academy Road, Nairobi, Kenya</p>
+        </div>
+      </div>
+      <div class="flex space-x-3">
+        <button id="getDirections"
+                class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">
+          <i class="fas fa-directions mr-2"></i>
+          Get Directions
+        </button>
+        <button id="copyAddress"
+                class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">
+          <i class="fas fa-copy mr-2"></i>
+          Copy Address
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // --- Configuration Variables ---
+    const Maps_API_KEY = "AIzaSyDyJSHNFaRIuhue8VMqdEDDjMxIyOrH_Qc"; 
+
+    
+    const BUSINESS_LATITUDE = -1.286389;
+    const BUSINESS_LONGITUDE = 36.817223;
+    const BUSINESS_NAME = "Intodetailing"; 
+    const BUSINESS_ADDRESS = "123 Main Street, Nairobi, Kenya"; 
+    const BUSINESS_PLACE_ID = "0x1781051115c7df4b:0x30ba990988714c01";
+
+    const serviceKeywords = ["detailing", "wash", "wax", "interior", "exterior", "polish", "ceramic", "coating", "engine cleaning", "tire dressing", "headlight restoration", "paint correction", "car care", "valeting", "full service", "basic wash", "premium detail"];
+    const portfolioKeywords = ["car", "model", "gallery", "images", "photos", "audi", "bmw", "mercedes", "toyota", "nissan", "ford", "honda", "tesla", "porsche", "ferrari", "lamborghini", "bugatti", "supra", "mustang", "civic", "accord", "camry", "corolla", "x5", "c-class", "e-class"];
+
+    // --- DOM Element References ---
+    const hamburgerButton = document.getElementById('hamburger-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+    const locationButtonDesktop = document.getElementById('locationButtonDesktop');
+    const locationButtonMobile = document.getElementById('locationButtonMobile');
+    const locationMessageBox = document.getElementById('locationMessageBox'); 
+    const locationText = document.getElementById('locationText'); 
+    const closeLocationMessageBox = document.getElementById('closeLocationMessageBox'); 
+
+    // Footer/Map Modal elements
+    const currentYearSpan = document.getElementById('currentYear');
+    const locationModal = document.getElementById('locationModal');
+    const mapButton = document.getElementById('mapButton');
+    const miniMapElement = document.getElementById('miniMap');
+    const closeLocationModal = document.getElementById('closeLocationModal');
+    const getDirections = document.getElementById('getDirections');
+    const copyAddress = document.getElementById('copyAddress');
+
+
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('mobile-menu-hidden');
+
+      if (isHidden) {
+        mobileMenu.style.display = 'block';
+        setTimeout(() => {
+          mobileMenu.classList.remove('mobile-menu-hidden');
+          mobileMenu.classList.add('mobile-menu-visible');
+        }, 10);
+        document.body.style.overflow = 'hidden';
+      } else {
+        mobileMenu.classList.remove('mobile-menu-visible');
+        mobileMenu.classList.add('mobile-menu-hidden');
+        mobileMenu.addEventListener('transitionend', function handler() {
+          mobileMenu.style.display = 'none';
+          mobileMenu.removeEventListener('transitionend', handler);
+        }, { once: true });
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Search Handler
+    function handleSearch(inputElement) {
+      const query = inputElement.value.trim().toLowerCase();
+      const encodedQuery = encodeURIComponent(query);
+      if (!query) {
+        window.location.href = "/";
+        return;
+      }
+      const isService = serviceKeywords.some(keyword => query.includes(keyword));
+      const isPortfolio = portfolioKeywords.some(keyword => query.includes(keyword));
+
+      let route = '/services';
+      if (isPortfolio && !isService) {
+          route = '/portfolio';
+      }
+      window.location.href = `${route}?q=${encodedQuery}`;
+    }
+
+    // Header Location Message Box Functions (for top nav location button)
+    function showLocationMessage(message) {
+      if (locationText && locationMessageBox) {
+        locationText.textContent = message;
+        locationMessageBox.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function hideLocationMessage() {
+      if (locationMessageBox) {
+        locationMessageBox.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Open map from header location buttons
+    function openMapFromHeader() {
+      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BUSINESS_NAME)}&query_place_id=${BUSINESS_PLACE_ID}`;
+      window.open(mapUrl, '_blank');
+      showLocationMessage(`Opening map to ${BUSINESS_NAME}`);
+    }
+
+    // Footer Map Modal Functions
+    function showLocationModal() {
+      locationModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function hideLocationModal() {
+      locationModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Open Google Maps with directions 
+    function openDirections() {
+      const mapUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(BUSINESS_NAME)}&destination_place_id=${BUSINESS_PLACE_ID}&travelmode=driving`;
+      window.open(mapUrl, '_blank');
+      hideLocationModal();
+    }
+
+    // Copy address to clipboard (for modal)
+    async function copyAddressToClipboard() {
+      try {
+        await navigator.clipboard.writeText(BUSINESS_ADDRESS);
+        const originalText = copyAddress.innerHTML;
+        copyAddress.innerHTML = '<i class="fas fa-check mr-2"></i>Copied!';
+        copyAddress.classList.remove('bg-gray-600', 'hover:bg-gray-700');
+        copyAddress.classList.add('bg-green-600');
+
+        setTimeout(() => {
+          copyAddress.innerHTML = originalText;
+          copyAddress.classList.remove('bg-green-600');
+          copyAddress.classList.add('bg-gray-600', 'hover:bg-gray-700');
+        }, 2000);
+      } catch (err) {
+        console.error('Failed to copy address:', err);
+        const textArea = document.createElement('textarea');
+        textArea.value = BUSINESS_ADDRESS;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+      }
+    }
+
+    // --- Event Listeners ---
+    hamburgerButton?.addEventListener('click', toggleMobileMenu);
+    closeMobileMenuButton?.addEventListener('click', toggleMobileMenu);
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 768) {
+        mobileMenu.classList.remove('mobile-menu-visible');
+        mobileMenu.classList.add('mobile-menu-hidden');
+        mobileMenu.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+    });
+
+    document.getElementById('searchInputDesktop')?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleSearch(e.target);
+    });
+    document.getElementById('searchInputMobile')?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleSearch(e.target);
+    });
+
+    locationButtonDesktop?.addEventListener('click', openMapFromHeader);
+    locationButtonMobile?.addEventListener('click', openMapFromHeader);
+    closeLocationMessageBox?.addEventListener('click', hideLocationMessage);
+
+    if (currentYearSpan) {
+      currentYearSpan.textContent = new Date().getFullYear();
+    }
+
+    mapButton?.addEventListener('click', showLocationModal);
+    closeLocationModal?.addEventListener('click', hideLocationModal);
+    getDirections?.addEventListener('click', openDirections);
+    copyAddress?.addEventListener('click', copyAddressToClipboard);
+
+    locationModal?.addEventListener('click', (e) => {
+      if (e.target === locationModal) {
+        hideLocationModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && locationModal && !locationModal.classList.contains('hidden')) {
+        hideLocationModal();
+      }
+    });
+
+    document.querySelectorAll('footer a[href*="facebook"], footer a[href*="instagram"], footer a[href*="twitter"], footer a[href*="linkedin"], footer a[href*="youtube"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const platform = e.currentTarget.href.includes('facebook') ? 'Facebook' :
+                         e.currentTarget.href.includes('instagram') ? 'Instagram' :
+                         e.currentTarget.href.includes('twitter') ? 'Twitter' :
+                         e.currentTarget.href.includes('linkedin') ? 'LinkedIn' : 'YouTube';
+        console.log(`Social media click: ${platform}`);
+      });
+    });
+
+  }); 
+  window.initMiniMap = function() {
+    const miniMapElement = document.getElementById('miniMap');
+    if (!miniMapElement || typeof google === 'undefined' || !google.maps) {
+      console.warn('Google Maps API or mini map element not fully loaded. Map will not initialize.');
+      return;
+    }
+
+    
+    const BUSINESS_LATITUDE = -1.286389;
+    const BUSINESS_LONGITUDE = 36.817223;
+    const BUSINESS_NAME = "Intodetailing"; 
+    const BUSINESS_PLACE_ID = "0x1781051115c7df4b:0x30ba990988714c01";
+
+    const mapOptions = {
+      center: { lat: BUSINESS_LATITUDE, lng: BUSINESS_LONGITUDE },
+      zoom: 15,
+      disableDefaultUI: true,
+      gestureHandling: 'none',
+      clickableIcons: false
+    };
+
+    const map = new google.maps.Map(miniMapElement, mapOptions);
+
+    new google.maps.Marker({
+      position: { lat: BUSINESS_LATITUDE, lng: BUSINESS_LONGITUDE },
+      map: map,
+      title: BUSINESS_NAME
+    });
+
+    miniMapElement.addEventListener('click', () => {
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BUSINESS_NAME)}&query_place_id=${BUSINESS_PLACE_ID}`;
+        window.open(mapUrl, '_blank');
+    });
+  };
+</script>
+
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDyJSHNFaRIuhue8VMqdEDDjMxIyOrH_Qc&callback=initMiniMap"></script>
+
+<style>
+  .mobile-menu-hidden {
+    transform: translateX(100%);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    display: none;
+  }
+  .mobile-menu-visible {
+    transform: translateX(0);
+    opacity: 1;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    pointer-events: auto;
+    display: block;
+  }
+
+  @media (min-width: 768px) and (max-width: 1200px) {
+    #searchInputDesktop {
+      width: 18rem;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    #searchInputDesktop {
+      width: 20rem;
+    }
+  }
+</style>

@@ -1,0 +1,83 @@
+<div class="relative w-full h-screen overflow-hidden">
+  <!-- Video Background -->
+  <div class="video-container">
+    <video class="responsive-video" autoplay loop muted playsinline>
+      <source src="/public/intodetailing-vid1.mp4" type="video/webm">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-black opacity-50"></div>
+
+  <!-- Animated Text -->
+  <div class="relative z-10 flex flex-col items-start justify-end h-full p-8 text-white">
+    <div class="relative h-48 lg:h-64 w-full overflow-hidden flex flex-col gap-4">
+      <!-- Line 1 -->
+      <div class="animate-slide-fade-down delay-[0s]">
+        <h3 class="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-rancho">Clean Inside,</h3>
+      </div>
+
+      <!-- Line 2 -->
+      <div class="animate-slide-fade-down delay-[1.5s]">
+        <div class="flex items-center gap-2">
+          <hr class="w-10 md:w-20 h-0.5 my-4 bg-white border-0 rounded" />
+          <h3 class="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-rancho">Clean Outside</h3>
+        </div>
+      </div>
+
+      <!-- Line 3 -->
+      <div class="animate-slide-fade-down delay-[3s]">
+        <h4 class="text-lg lg:text-6xl md:text-4xl font-rochester">
+          Because! That's how we <span class="font-semibold">roll</span>!
+        </h4>
+      </div>
+    </div>
+      <div>
+    <h1 class="text-3xl md:text-5xl text-teal-400 font-bold">
+      At Intodetailing we are the best
+    </h1>
+  </div>
+    <slot />
+  </div>
+ 
+</div>
+
+<style>
+  .video-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: black;
+  }
+
+  .responsive-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: contain;
+  }
+
+  /* Animation Keyframes */
+  @keyframes slideFadeDown {
+    0% { opacity: 0; transform: translateY(-20px); }
+    10%, 30% { opacity: 1; transform: translateY(0); }
+    70%, 100% { opacity: 0; transform: translateY(20px); }
+  }
+
+  .animate-slide-fade-down {
+    animation: slideFadeDown 6s ease-in-out infinite;
+  }
+
+  .delay-\[0s\] { animation-delay: 0s; }
+  .delay-\[2s\] { animation-delay: 1.5s; }
+  .delay-\[3s\] { animation-delay: 3s; }
+</style>

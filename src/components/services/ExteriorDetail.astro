@@ -1,0 +1,302 @@
+---
+// src/components/ExteriorDetail.astro
+export interface Props {
+  title?: string;
+}
+
+const { title = "Exterior Detail" } = Astro.props;
+---
+
+<div class="min-h-screen bg-gradient-to-br mt-40 from-slate-900 via-green-900 mt-30 to-slate-800">
+  <!-- Back Navigation -->
+  <div class="pt-8 px-4">
+    <div class="max-w-7xl mx-auto">
+      <a href="/services" class="inline-flex items-center text-green-400 hover:text-green-300 transition-colors duration-300">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        Back to Services
+      </a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="py-16 px-4">
+    <div class="max-w-7xl mx-auto text-center">
+      <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight">
+        <span class="bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">Exterior</span>
+        <br>Detail Service
+      </h1>
+      <p class="text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-8">
+        Professional exterior washing, paint correction, and protective coating for a showroom-quality finish
+      </p>
+    </div>
+  </section>
+
+  <!-- Service Video -->
+  <section class="py-12 px-10">
+    <div class="max-w-5xl mx-auto">
+      <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+        <div class="aspect-video bg-black">
+          <iframe
+            class="w-full h-full"
+            src="https://www.youtube.com/embed/uWmtLSQYbys"
+            title="Professional Car Exterior Detailing"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Images Gallery -->
+  <section class="py-16 px-4">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-white text-center mb-12">Exterior Detailing Process</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Pre-wash -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 hover:scale-105 transition-all duration-500">
+          <div class="aspect-square">
+            <img 
+              src="/public/af1.jpeg"
+              alt="Car pre-wash preparation"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-white font-bold text-lg">Pre-Wash Rinse</h3>
+              <p class="text-slate-200 text-sm">Thorough initial cleaning</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Foam Wash -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 hover:scale-105 transition-all duration-500">
+          <div class="aspect-square">
+            <img 
+              src="/public/af2.jpeg"
+              alt="Foam washing car exterior"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-white font-bold text-lg">Foam Application</h3>
+              <p class="text-slate-200 text-sm">Deep cleaning foam treatment</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hand Washing -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 hover:scale-105 transition-all duration-500">
+          <div class="aspect-square">
+            <img 
+              src="https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=600&h=600&fit=crop&crop=center"
+              alt="Hand washing car with microfiber"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-white font-bold text-lg">Hand Washing</h3>
+              <p class="text-slate-200 text-sm">Gentle microfiber cleaning</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paint Correction -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 hover:scale-105 transition-all duration-500">
+          <div class="aspect-square">
+            <img 
+              src="/public/af3.jpeg"
+              alt="Paint correction and polishing"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-white font-bold text-lg">Paint Correction</h3>
+              <p class="text-slate-200 text-sm">Scratch removal & polishing</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Protective Coating -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 hover:scale-105 transition-all duration-500">
+          <div class="aspect-square">
+            <img 
+              src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=600&fit=crop&crop=center"
+              alt="Applying protective wax coating"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-white font-bold text-lg">Protective Coating</h3>
+              <p class="text-slate-200 text-sm">Ceramic or wax protection</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final Result -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 hover:scale-105 transition-all duration-500">
+          <div class="aspect-square">
+            <img 
+              src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=600&fit=crop&crop=center"
+              alt="Finished exterior detail result"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-white font-bold text-lg">Showroom Finish</h3>
+              <p class="text-slate-200 text-sm">Mirror-like shine achieved</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Details -->
+  <section class="py-16 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 md:p-12 border border-white/20">
+        <h2 class="text-3xl font-bold text-black mb-8 text-center">What's Included</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="space-y-4">
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Complete Pre-Wash</h3>
+                <p class="text-slate-300 text-sm">Thorough rinse and preparation</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Foam & Hand Wash</h3>
+                <p class="text-slate-300 text-sm">Two-bucket method with premium soap</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Clay Bar Treatment</h3>
+                <p class="text-slate-300 text-sm">Contaminant removal for smooth finish</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Paint Correction</h3>
+                <p class="text-slate-300 text-sm">Scratch and swirl mark removal</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Window Cleaning</h3>
+                <p class="text-slate-300 text-sm">Streak-free exterior windows</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Tire & Trim Care</h3>
+                <p class="text-slate-300 text-sm">Tire shine and trim restoration</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Protective Coating</h3>
+                <p class="text-slate-300 text-sm">Premium wax or ceramic protection</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+              <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold">Final Inspection</h3>
+                <p class="text-slate-300 text-sm">Quality check and touch-ups</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 text-center">
+          <div class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-green-600/20 to-blue-600/20 rounded-2xl border border-green-400/30">
+            <svg class="w-6 h-6 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span class="text-black font-semibold">Duration: 3-4 hours</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+   <!-- Call to Action -->
+  <section class="py-16 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-4xl font-bold text-white mb-6">
+        Ready for a Showroom Finish?
+      </h2>
+      <p class="text-xl text-slate-300 mb-8">
+        Get your car's exterior looking brand new with our professional detailing service.
+      </p>
+      <a href="/booking" class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-green-600 to-blue-600 text-white font-bold text-lg rounded-2xl hover:from-green-700 hover:to-blue-700 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+        Book Now
+        <svg class="w-6 h-6 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
+</div>
